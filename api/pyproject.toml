@@ -1,0 +1,13 @@
+[project]
+name = "api"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.18.5",
+    "fastapi>=0.141.1",
+    "fastapi-users[sqlalchemy]>=15.0.5",
+    "psycopg[binary]>=3.3.4",
+    "python-dotenv>=1.2.2",
+    "sqlmodel>=0.0.39",
+    "uvicorn[standard]>=0.52.1",
+]
