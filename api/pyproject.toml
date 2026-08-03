@@ -11,3 +11,33 @@ dependencies = [
     "sqlmodel>=0.0.39",
     "uvicorn[standard]>=0.52.1",
 ]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.3.0",
+    "ruff>=0.16.1",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E", # pycodestyle errors
+    "F", # pyflakes — undefined names, unused imports
+    "I", # isort — import sorting/grouping
+    "UP", # pyupgrade — flags outdated syntax for your Python version
+    "B", # flake8-bugbear — common real bugs (mutable defaults, etc.)
+    "SIM", # flake8-simplify — flags needlessly complex code
+    "C4", # flake8-comprehensions — cleaner list/dict/set comprehensions
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.14"
+disallow_untyped_defs = true   # every function needs a type signature
+warn_return_any = true         # flags when a typed function secretly returns Any
+warn_unused_ignores = true     # catches stale "# type: ignore" comments
